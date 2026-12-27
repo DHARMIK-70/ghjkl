@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartMoney — Member 4 Learning &amp; Calculators (Standalone Dev Harness)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./module.css" />
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7f5;
+      color: #152f2d;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .sm-dev-shell-top {
+      height: 72px;
+      background: #103d36;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sm-dev-shell-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .sm-dev-shell-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sm-dev-shell-select,
+    .sm-dev-shell-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sm-dev-shell-select option {
+      color: #152f2d;
+    }
+    #sm-dev-toast-area {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 9999;
+    }
+    .sm-dev-toast {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #103d36;
+      color: #ffffff;
+      font-size: 13px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <header class="sm-dev-shell-top">
+    <div class="sm-dev-shell-brand">
+      <span>SmartMoney · Member 4 Standalone Harness</span>
+      <span style="font-size:11px;padding:3px 8px;border-radius:999px;background:#bff580;color:#103d36;">Port 8003</span>
+    </div>
+    <div class="sm-dev-shell-controls">
+      <button class="sm-dev-shell-btn" data-dev-route="/calculators">Calculators (27)</button>
+      <button class="sm-dev-shell-btn" data-dev-route="/calculators/emi?rate=8.5&change=0.25">Demo EMI (+25 bps)</button>
+      <button class="sm-dev-shell-btn" data-dev-route="/simulator">Simulator &amp; Stress</button>
+      <button class="sm-dev-shell-btn" data-dev-route="/learn/interest_rates">Learn: Rates</button>
+      <button class="sm-dev-shell-btn" data-dev-route="/quiz/interest_rates?article_id=123">Quiz: Article 123</button>
+      <button class="sm-dev-shell-btn" data-dev-route="/knowledge-score">Knowledge Score</button>
+      <select id="sm-dev-lang" class="sm-dev-shell-select" aria-label="Language Selector">
+        <option value="en">English (en)</option>
+        <option value="hi">हिन्दी (hi)</option>
+        <option value="gu">ગુજરાતી (gu)</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="sm-dev-mount-point"></main>
+  <div id="sm-dev-toast-area"></div>
+
+  <script type="module">
+    import { mount, unmount } from "./module.js";
+
+    const mountPoint = document.getElementById("sm-dev-mount-point");
+    const toastArea = document.getElementById("sm-dev-toast-area");
+    const langListeners = new Set();
+
+    let currentLang = "en";
+    const originBase = window.location.origin;
+
+    const context = {
+      user: {
+        id: 1,
+        name: "Demo User",
+        language: "en",
+        occupation: "salaried",
+        knowledge_level: "beginner",
+      },
+      language: currentLang,
+      theme: "light",
+      apiBase: {
+        core: "http://localhost:8000/api/v1/core",
+        ai: "http://localhost:8001/api/v1/ai",
+        market: "http://localhost:8002/api/v1/market",
+        learning: `${originBase}/api/v1/learning`,
+      },
+      navigate: (path) => {
+        window.location.hash = `#${path}`;
+        remount();
+      },
+      notify: (message, type = "info") => {
+        const toast = document.createElement("div");
+        toast.className = "sm-dev-toast";
+        toast.textContent = `[${type.toUpperCase()}] ${message}`;
+        toastArea.appendChild(toast);
+        setTimeout(() => toast.remove(), 3500);
+      },
+      apiFetch: async (url, options = {}) => {
+        const resp = await fetch(url, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer demo-token",
+            ...(options.headers || {}),
+          },
+        });
+        const payload = await resp.json().catch(() => ({}));
+        if (!resp.ok || payload.success === false) {
+          const err = new Error(payload?.error?.message || `HTTP ${resp.status}`);
+          err.status = resp.status;
+          err.code = payload?.error?.code || "API_ERROR";
+          throw err;
+        }
+        return payload;
+      },
+      openChat: (payload) => {
+        context.notify(`openChat triggered: ${JSON.stringify(payload)}`, "info");
+      },
+      onLanguageChange: (cb) => {
+        langListeners.add(cb);
+        return () => langListeners.delete(cb);
+      },
+    };
+
+    function remount() {
+      unmount();
+      context.language = currentLang;
+      mount(mountPoint, context);
+    }
+
+    document.querySelectorAll("[data-dev-route]").forEach((btn) => {
+      btn.addEventListener("click", () => context.navigate(btn.dataset.devRoute));
+    });
+
+    document.getElementById("sm-dev-lang").addEventListener("change", (e) => {
+      currentLang = e.target.value;
+      context.language = currentLang;
+      langListeners.forEach((cb) => cb(currentLang));
+    });
+
+    window.addEventListener("hashchange", remount);
+
+    if (!window.location.hash) {
+      window.location.hash = "#/calculators";
+    }
+    remount();
+  </script>
+</body>
+</html>

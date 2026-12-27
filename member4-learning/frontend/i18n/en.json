@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "calculators": "Calculators",
+    "simulator": "What-If & Stress Test",
+    "learn": "Learning Zone",
+    "dictionary": "Dictionary",
+    "quiz": "Quizzes",
+    "score": "Knowledge Score"
+  },
+  "common": {
+    "calculate": "Calculate",
+    "reset": "Reset",
+    "save": "Save Result",
+    "export_csv": "Export CSV",
+    "loading": "Loading...",
+    "error_title": "Unable to load data",
+    "retry": "Retry",
+    "empty": "No items match your filter.",
+    "consent_label": "I consent to saving these personal inputs & outputs to my account.",
+    "consent_required": "Please check the consent box before saving.",
+    "ask_ai": "Ask AI Tutor",
+    "review_status": "Review Status",
+    "demo_badge": "Simulated / Educational",
+    "all": "All"
+  },
+  "calculators": {
+    "title": "Financial Calculator Center",
+    "subtitle": "27 deterministic Indian financial calculators with visual charts, exact tables, formulas, and worked examples.",
+    "search_placeholder": "Search 27 calculators (e.g. SIP, EMI, Tax, Inflation)...",
+    "popular": "Popular Tools",
+    "recent": "Recently Used",
+    "saved": "Saved Calculations",
+    "investments": "Investments",
+    "banking_borrowing": "Banking & Borrowing",
+    "personal_finance": "Personal Finance",
+    "rule_dependent": "Rule-Dependent (Statutory)",
+    "formula": "Formula",
+    "worked_example": "Worked Example",
+    "assumptions": "Key Assumptions",
+    "faqs": "Frequently Asked Questions",
+    "glossary": "Related Terms",
+    "lesson_link": "Open Related Lesson"
+  },
+  "simulator": {
+    "title": "What-If Simulator & Financial Stress Test",
+    "subtitle": "Compare financial decisions side by side and test 'Can Your Finances Handle It?' without risking real money.",
+    "flows_tab": "7 What-If Scenarios",
+    "stress_tab": "Can Your Finances Handle It?",
+    "run_simulation": "Run Simulation",
+    "run_stress": "Run Stress Test",
+    "disclaimer": "Educational simulation only. Not a credit score or investment advice."
+  },
+  "learn": {
+    "title": "SmartMoney Learning Zone",
+    "subtitle": "Structured beginner, intermediate, and advanced financial literacy across 15 Indian finance categories.",
+    "courses_tab": "Courses & Lessons",
+    "dictionary_tab": "Financial Dictionary (A–Z)",
+    "bookmarks_tab": "Saved Lessons",
+    "mark_complete": "Mark Lesson Complete (+20 XP)",
+    "completed": "Completed",
+    "bookmark": "Bookmark",
+    "bookmarked": "Bookmarked",
+    "open_calculator": "Try Related Calculator",
+    "indian_example": "Indian Example",
+    "takeaways": "Key Takeaways",
+    "exercise": "Quick Check Exercise"
+  },
+  "quiz": {
+    "title": "Quizzes & Gamification",
+    "subtitle": "Test your understanding with Daily, Topic, News-to-Quiz, Timed, and Scenario challenges.",
+    "daily_btn": "Daily Quiz (IST)",
+    "submit": "Submit Answers",
+    "practice_mode": "Practice Mode (No First-Attempt Score Change)",
+    "score_banner": "Your Quiz Result",
+    "mistakes": "Mistakes Review",
+    "history": "Attempt History",
+    "leaderboard": "Opt-In Leaderboard"
+  },
+  "score": {
+    "title": "Financial Knowledge Score & Recommendations",
+    "subtitle": "Educational literacy tracking across 8 core financial domains. Never a credit score.",
+    "overall": "Overall Knowledge Score",
+    "streak": "IST Learning Streak",
+    "formula_title": "Transparent Score Formula",
+    "unassessed": "Not yet assessed",
+    "recommendations": "Recommended Next Steps"
+  }
+}
